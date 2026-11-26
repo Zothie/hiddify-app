@@ -4,4 +4,18 @@
          to allow setting breakpoints, to provide hot reload, etc.
     -->
     <uses-permission android:name="android.permission.INTERNET"/>
+
+    <!-- Automation seam for adb-driven tests (instrumented e2e): start/stop
+         the tunnel without the UI. Debug builds only: this manifest overlay
+         is never merged into release. -->
+    <application>
+        <service
+            android:name="com.hiddify.hiddify.debug.DebugActionsService"
+            android:exported="true"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="test automation" />
+        </service>
+    </application>
 </manifest>
